@@ -88,6 +88,16 @@ public:
     // Returns the node with the given id, or nullptr if not found.
     sk_sp<SkSVGNode>* findNodeById(const char* id);
 
+    /**
+     * Associates `id` with `node`, so that `<use xlink:href="#id">`, `clip-path`, `mask` and
+     * `filter` references resolve to it.
+     *
+     * The parser populates this mapping itself; this is for nodes built programmatically
+     * after parsing, which would otherwise be unreferenceable. Passing a null `node` removes
+     * the entry.
+     */
+    void setNodeById(const char* id, sk_sp<SkSVGNode> node);
+
     void render(SkCanvas*) const;
 
     /** Render the node with the given id as if it were the only child of the root. */
@@ -104,7 +114,8 @@ private:
     const sk_sp<SkFontMgr>                      fFontMgr;
     const sk_sp<SkShapers::Factory>             fTextShapingFactory;
     const sk_sp<skresources::ResourceProvider>  fResourceProvider;
-    const SkSVGIDMapper                         fIDMapper;
+    // Not const: nodes created after parsing can be registered via setNodeById().
+    SkSVGIDMapper                               fIDMapper;
     SkSize                                      fContainerSize;
 };
 

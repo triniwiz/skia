@@ -514,6 +514,18 @@ sk_sp<SkSVGNode>* SkSVGDOM::findNodeById(const char* id) {
     return this->fIDMapper.find(idStr);
 }
 
+void SkSVGDOM::setNodeById(const char* id, sk_sp<SkSVGNode> node) {
+    if (!id) {
+        return;
+    }
+    SkString idStr(id);
+    if (node) {
+        this->fIDMapper.set(idStr, std::move(node));
+    } else {
+        this->fIDMapper.removeIfExists(idStr);
+    }
+}
+
 // TODO(fuego): move this to SkSVGNode or its own CU.
 bool SkSVGNode::setAttribute(const char* attributeName, const char* attributeValue) {
     return set_string_attribute(sk_ref_sp(this), attributeName, attributeValue);
