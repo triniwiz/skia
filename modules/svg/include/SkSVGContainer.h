@@ -22,6 +22,10 @@ class SK_API SkSVGContainer : public SkSVGTransformableNode {
 public:
     void appendChild(sk_sp<SkSVGNode>) override;
 
+    // Removes the child at `index`, preserving the order of the remaining children
+    // (paint order matters for SVG). No-op if `index` is out of range.
+    void removeChild(int index);
+
 protected:
     explicit SkSVGContainer(SkSVGTag);
 

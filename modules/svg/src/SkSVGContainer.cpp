@@ -21,6 +21,16 @@ void SkSVGContainer::appendChild(sk_sp<SkSVGNode> node) {
     fChildren.push_back(std::move(node));
 }
 
+void SkSVGContainer::removeChild(int index) {
+    if (index < 0 || index >= fChildren.size()) {
+        return;
+    }
+    for (int i = index; i < fChildren.size() - 1; ++i) {
+        fChildren[i] = fChildren[i + 1];
+    }
+    fChildren.pop_back();
+}
+
 bool SkSVGContainer::hasChildren() const {
     return !fChildren.empty();
 }
